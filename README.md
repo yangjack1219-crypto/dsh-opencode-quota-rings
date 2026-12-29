@@ -25,9 +25,8 @@ GET https://opencode.ai/zen/go/v1/usage
 
 插件不内置任何密钥，也不会在视图、网页响应或日志中返回密钥值。密钥按以下顺序从 DSH 凭据服务读取，读不到时再尝试同名的环境变量：
 
-1. `CUSTOM_ZY_GO_API_KEY`
-2. `OPENCODE_GO_API_KEY`
-3. `OPENCODE_API_KEY`
+1. `OPENCODE_GO_API_KEY`
+2. `OPENCODE_API_KEY`
 
 读取到的密钥只用于向 `opencode.ai` 发起点数量请求。
 

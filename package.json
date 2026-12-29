@@ -1,0 +1,85 @@
+{
+  "name": "dsh-opencode-quota-rings",
+  "version": "0.1.0",
+  "description": "Unofficial community plugin: view OpenCode Go subscription quota for the 5-hour, weekly, and monthly windows in DSH Go and the DSH Web/desktop UI.",
+  "license": "MIT",
+  "author": "dsh-opencode-quota-rings contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangjack1219-crypto/dsh-opencode-quota-rings.git"
+  },
+  "homepage": "https://github.com/yangjack1219-crypto/dsh-opencode-quota-rings#readme",
+  "bugs": {
+    "url": "https://github.com/yangjack1219-crypto/dsh-opencode-quota-rings/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "dsh-go",
+    "dsh-desktop",
+    "opencode-go",
+    "quota",
+    "usage"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "Go 额度",
+      "en": "Go usage"
+    },
+    "icon": "wallet",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "quota-strip",
+          "icon": "wallet",
+          "text": "Go 额度",
+          "panel": "quota"
+        }
+      ],
+      "panels": [
+        {
+          "id": "quota",
+          "title": {
+            "zh": "Go 额度",
+            "en": "Go usage"
+          },
+          "icon": "wallet",
+          "placement": [
+            "session.tab",
+            "features",
+            "plugin"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}
